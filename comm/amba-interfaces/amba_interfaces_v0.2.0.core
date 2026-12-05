@@ -1,0 +1,45 @@
+CAPI=2:
+name: midisenpai:comm:amba-interfaces:0.2.0
+description: A set of AMBA interface definitions
+
+filesets:
+  rtl_sv:
+    files:
+      - src/ace_lite_if.sv
+      - src/ahb_if.sv
+      - src/apb_if.sv
+      - src/asb_if.sv
+      - src/atb_if.sv
+      - src/axi3_if.sv
+      - src/axi4_if.sv
+      - src/axi4_lite_if.sv
+      - src/axis_if.sv
+    file_type: systemVerilogSource
+
+  rtl_vhdl:
+    logical_name: work
+    files:
+      - src/ace_pkg.vhd
+      - src/ace_lite_pkg.vhd
+      - src/ace_lite_rev_e_pkg.vhd
+      - src/ace_rev_e_pkg.vhd
+      - src/axi4_pkg.vhd
+      - src/axi4_lite_pkg.vhd
+      - src/axi4_stream_pkg.vhd
+    file_type: vhdlSource-2008
+
+targets:
+  # Special FuseSoC target
+  default: &default
+    default_tool: vivado
+    filesets:
+      - rtl_sv
+      - rtl_vhdl
+    toplevel: axis_if
+
+provider:
+  name     : github
+  user     : midisenpai
+  repo     : amba-interfaces
+  cachable : false
+  version  : v0.2.0

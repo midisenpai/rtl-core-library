@@ -1,0 +1,58 @@
+CAPI=2:
+name: midisenpai:comm:handshake:0.1.6
+description: The core hardware handshake
+
+filesets:
+  rtl:
+    files:
+      - src/rtl/handshake_if.sv
+      - src/rtl/handshake_master.sv
+      - src/rtl/handshake_slave.sv
+    file_type: systemVerilogSource
+
+  tb:
+    files:
+      - src/tb/handshake_8bit_always_ready_tb.sv
+      - src/tb/handshake_8bit_not_always_ready_tb.sv
+    file_type: systemVerilogSource
+
+  tb_fail_on_mismatch:
+    files:
+      - src/tb/handshake_8bit_fail_on_mismatch_tb.sv
+    file_type: systemVerilogSource
+
+targets:
+  # Special FuseSoC target
+  default: &default
+    default_tool: vivado
+    filesets:
+      - rtl
+
+  # Simulation target
+  sim:
+    <<: *default
+    description: Simulate the design
+    default_tool: xsim
+    tools:
+      xsim:
+        xelab_options: [--debug, all]
+    filesets_append:
+      - tb
+    toplevel: handshake_8bit_always_ready_tb
+
+  # Self-checking FAIL_ON_MISMATCH=1 test (run with +mismatch to check that a
+  # mismatched beat is fatal)
+  sim_fail_on_mismatch:
+    <<: *default
+    description: Self-checking test of the FAIL_ON_MISMATCH=1 slave
+    default_tool: xsim
+    filesets_append:
+      - tb_fail_on_mismatch
+    toplevel: handshake_8bit_fail_on_mismatch_tb
+
+provider:
+  name     : github
+  user     : midisenpai
+  repo     : handshake
+  cachable : false
+  version  : v0.1.6

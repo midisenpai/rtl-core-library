@@ -9,7 +9,7 @@ filesets:
       - src/rtl/spi_master_wrapper.vhd
     file_type: vhdlSource
     depend:
-    - ==midisenpai:prim:ddr:0.1.1
+    - =midisenpai:prim:ddr:0.1.1
 
   tb:
     files:
